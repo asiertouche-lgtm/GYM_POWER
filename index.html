@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#000000"/>
+<title>Maniago Fitness OS — Premium Prototype</title>
+<style>
+:root{
+  --bg:#000;
+  --surface:#0f0f10;
+  --surface2:#1c1c1e;
+  --surface3:#2c2c2e;
+  --text:#f5f5f7;
+  --muted:#8e8e93;
+  --muted2:#636366;
+  --line:rgba(255,255,255,.11);
+  --accent:#ff7a00;
+  --accent2:#ff9f0a;
+  --green:#30d158;
+  --red:#ff453a;
+  --blue:#64d2ff;
+  --shadow:0 34px 100px rgba(0,0,0,.62);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#000}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{
+  min-height:100svh;
+  background:
+    radial-gradient(circle at 78% -10%, rgba(255,122,0,.16), transparent 28%),
+    radial-gradient(circle at 6% 12%, rgba(255,159,10,.08), transparent 26%),
+    linear-gradient(180deg,#151515 0%,#050505 36%,#000 100%);
+}
+.desktop-shell{
+  width:min(1180px,100%);
+  margin:0 auto;
+  padding:18px;
+  display:grid;
+  grid-template-columns:minmax(360px,430px) 1fr;
+  gap:20px;
+  align-items:start;
+}
+.phone{
+  min-height:920px;
+  max-height:none;
+  background:#000;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:46px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.status{
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  font-size:13px;
+  font-weight:600;
+}
+.screen{
+  display:none;
+  padding:12px 20px 106px;
+  animation:fade .22s ease;
+}
+.screen.active{display:block}
+@keyframes fade{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:none}}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+.brand{
+  font-size:13px;
+  font-weight:680;
+  letter-spacing:-.01em;
+}
+.caption{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:3px;
+}
+.avatar,.round{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(180deg,#2c2c2e,#111);
+  border:1px solid var(--line);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-weight:700;
+}
+.round{font-size:18px}
+h1{
+  font-size:38px;
+  line-height:.95;
+  letter-spacing:-.06em;
+  font-weight:740;
+  margin-bottom:10px;
+}
+h2{
+  font-size:23px;
+  line-height:1.08;
+  letter-spacing:-.04em;
+  font-weight:700;
+  margin-bottom:10px;
+}
+h3{
+  font-size:17px;
+  letter-spacing:-.025em;
+  font-weight:680;
+}
+p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.45;
+  letter-spacing:-.01em;
+}
+.hero{
+  height:345px;
+  border-radius:34px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  position:relative;
+  margin-bottom:18px;
+  background:
+    linear-gradient(to top,rgba(0,0,0,.94),rgba(0,0,0,.34),rgba(0,0,0,.03)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=88") center/cover;
+}
+.hero.training{
+  background:
+    linear-gradient(to top,rgba(0,0,0,.96),rgba(0,0,0,.35),rgba(0,0,0,.04)),
+    url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=88") center/cover;
+}
+.hero-content{
+  position:absolute;
+  left:22px;right:22px;bottom:22px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(18px);
+  padding:8px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:650;
+  margin-bottom:14px;
+}
+.pill span{width:7px;height:7px;background:var(--accent);border-radius:50%}
+.primary,.secondary,.ghost{
+  width:100%;
+  border:0;
+  margin-top:16px;
+  padding:16px 18px;
+  border-radius:18px;
+  font-size:15px;
+  font-weight:740;
+  letter-spacing:-.015em;
+}
+.primary{background:var(--accent);color:#050505}
+.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,122,0,.38)}
+.text-btn{
+  border:0;
+  background:transparent;
+  color:var(--accent);
+  font-size:13px;
+  font-weight:680;
+}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:18px;
+  margin-bottom:14px;
+}
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:24px;
+}
+.metric{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:15px 12px;
+}
+.metric strong{
+  display:block;
+  font-size:22px;
+  letter-spacing:-.04em;
+  font-weight:740;
+}
+.metric span{
+  display:block;
+  margin-top:4px;
+  color:var(--muted2);
+  font-size:12px;
+}
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:12px;
+  margin:20px 2px 12px;
+}
+.week{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:8px;
+}
+.day{
+  height:58px;
+  border-radius:18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  color:var(--muted2);
+}
+.day b{font-size:14px;color:var(--text);font-weight:700}
+.day span{font-size:10px}
+.day.active{background:var(--text);color:#000;border:0}
+.day.active b{color:#000}
+.ring-wrap{display:flex;align-items:center;gap:18px}
+.ring{
+  width:118px;height:118px;border-radius:50%;
+  background:conic-gradient(var(--accent) calc(var(--val)*1%), var(--surface3) 0);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.ring>div{
+  width:88px;height:88px;border-radius:50%;
+  background:var(--surface);
+  display:grid;place-items:center;text-align:center;
+}
+.ring strong{font-size:24px;font-weight:750}
+.ring span{font-size:12px;color:var(--muted2)}
+.exercise-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:30px;
+  overflow:hidden;
+  margin-bottom:14px;
+  transition:.2s ease;
+}
+.exercise-card:active{transform:scale(.99)}
+.exercise-card img{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  display:block;
+  filter:saturate(.94) contrast(1.03);
+}
+.exercise-body{
+  padding:16px;
+}
+.exercise-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.tag{
+  background:rgba(255,122,0,.14);
+  color:var(--accent);
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:12px;
+  font-weight:720;
+  white-space:nowrap;
+}
+.exercise-actions{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+}
+.mini{
+  border:0;
+  background:var(--surface2);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:14px;
+  font-size:13px;
+  font-weight:680;
+}
+.mini.accent{background:var(--accent);color:#000}
+.detail-img{
+  height:315px;
+  border-radius:34px;
+  border:1px solid var(--line);
+  background:center/cover;
+  margin-bottom:18px;
+}
+.chips{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.chips span{
+  padding:8px 10px;
+  border-radius:999px;
+  background:var(--surface2);
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:650;
+}
+.input-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.input-card{
+  background:var(--surface2);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:15px;
+}
+.input-card span{
+  display:block;
+  color:var(--muted2);
+  font-size:12px;
+  margin-bottom:5px;
+}
+.input-card strong{font-size:24px;letter-spacing:-.04em}
+.timer{
+  display:none;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:22px;
+  text-align:center;
+  margin-top:14px;
+}
+.timer strong{
+  display:block;
+  font-size:52px;
+  letter-spacing:-.06em;
+  color:var(--accent);
+  margin-top:4px;
+}
+.muscle-panel{
+  display:grid;
+  grid-template-columns:145px 1fr;
+  gap:16px;
+  align-items:center;
+}
+.body-map{
+  width:145px;
+  height:230px;
+}
+.muscle-shape{fill:#2c2c2e;stroke:rgba(255,255,255,.16);stroke-width:1}
+.muscle-shape.active{fill:var(--accent);filter:drop-shadow(0 0 10px rgba(255,122,0,.55))}
+.muscle-list{
+  display:grid;
+  gap:8px;
+}
+.muscle-row{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  background:var(--surface2);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:10px;
+}
+.muscle-row strong{font-size:13px}
+.muscle-row span{font-size:12px;color:var(--muted)}
+.editor-form{
+  display:grid;
+  gap:10px;
+}
+.field{
+  display:grid;
+  gap:6px;
+}
+.field label{
+  color:var(--muted);
+  font-size:12px;
+}
+.field input,.field select,.field textarea{
+  width:100%;
+  background:var(--surface2);
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:16px;
+  padding:13px;
+  outline:none;
+}
+.field textarea{min-height:86px;resize:vertical}
+.editor-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:10px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:14px;
+  margin-bottom:10px;
+}
+.editor-row small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
+.icon-actions{display:flex;gap:8px}
+.icon-btn{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:#fff;
+}
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:15px;
+  margin-bottom:10px;
+}
+.summary-row span{color:var(--muted)}
+.accent{color:var(--accent)}
+.bar{height:9px;background:var(--surface3);border-radius:999px;overflow:hidden;margin-top:12px}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.coach-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:16px;
+}
+.kpi{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:17px;
+}
+.kpi strong{display:block;font-size:28px;letter-spacing:-.05em}
+.kpi span{color:var(--muted);font-size:13px}
+.client{
+  width:100%;
+  display:grid;
+  grid-template-columns:44px 1fr auto;
+  gap:12px;
+  align-items:center;
+  text-align:left;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:12px;
+  margin-bottom:10px;
+  color:var(--text);
+}
+.client-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--surface2);
+  display:grid;place-items:center;
+  font-weight:700;
+}
+.client small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.client em{
+  font-style:normal;
+  color:var(--accent);
+  background:rgba(255,122,0,.14);
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:12px;
+}
+.profile-head{text-align:center;padding:14px 0 8px}
+.profile-avatar{
+  width:92px;height:92px;border-radius:50%;
+  background:linear-gradient(180deg,#2c2c2e,#111);
+  border:1px solid var(--line);
+  display:grid;place-items:center;
+  margin:0 auto 14px;
+  font-size:32px;
+  font-weight:700;
+}
+.tabbar{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:88px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  background:rgba(0,0,0,.86);
+  backdrop-filter:blur(24px);
+  border-top:1px solid var(--line);
+}
+.tabbar button{
+  border:0;
+  background:transparent;
+  color:var(--muted2);
+  font-size:10px;
+  font-weight:650;
+}
+.tabbar button.active{color:var(--text)}
+.tabbar span{display:block;font-size:20px;margin-bottom:5px}
+.deck{
+  position:sticky;
+  top:18px;
+  background:rgba(17,17,17,.78);
+  backdrop-filter:blur(24px);
+  border:1px solid var(--line);
+  border-radius:34px;
+  padding:26px;
+  box-shadow:var(--shadow);
+}
+.deck-label{font-size:13px;color:var(--muted);margin-bottom:14px}
+.deck h1{font-size:48px}
+.deck p{max-width:600px}
+.deck-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:20px 0;
+}
+.deck-grid button{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:16px;
+  padding:12px;
+  font-weight:680;
+}
+.deck-grid button:hover{border-color:rgba(255,122,0,.45)}
+.feature{
+  display:flex;
+  gap:13px;
+  padding:15px;
+  border-radius:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  margin-top:12px;
+}
+.feature b{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--accent);
+  color:#000;
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+}
+.feature strong{display:block}
+.feature small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.4}
+.toast{
+  position:fixed;
+  left:50%;bottom:24px;
+  transform:translateX(-50%) translateY(20px);
+  opacity:0;
+  pointer-events:none;
+  background:rgba(28,28,30,.92);
+  border:1px solid var(--line);
+  backdrop-filter:blur(20px);
+  color:#fff;
+  border-radius:999px;
+  padding:12px 16px;
+  font-size:13px;
+  transition:.22s ease;
+  z-index:20;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.66);
+  padding:20px;
+  z-index:15;
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(390px,100%);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.modal-close{
+  float:right;
+  width:34px;height:34px;
+  border-radius:50%;
+  border:0;
+  background:var(--surface2);
+  color:#fff;
+  font-size:18px;
+}
+@media(max-width:900px){
+  body{background:#000}
+  .desktop-shell{display:block;padding:0}
+  .deck{display:none}
+  .phone{
+    min-height:100svh;
+    width:100%;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .screen{padding-left:18px;padding-right:18px}
+  .hero{height:360px}
+  .tabbar{position:fixed}
+}
+@media(max-width:390px){
+  h1{font-size:34px}
+  .hero{height:330px}
+  .exercise-card img{height:190px}
+  .muscle-panel{grid-template-columns:1fr}
+  .body-map{margin:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="desktop-shell">
+    <main class="phone">
+      <div class="status"><span>9:41</span><span>5G ▰</span></div>
+
+      <section class="screen active" id="onboarding">
+        <header class="topbar">
+          <div><div class="brand">Maniago Fitness OS</div><div class="caption">Premium training platform</div></div>
+          <div class="avatar">M</div>
+        </header>
+        <div class="hero training">
+          <div class="hero-content">
+            <div class="pill"><span></span> New experience</div>
+            <h1>Train<br>Smarter.</h1>
+            <p>Un sistema premium per schede, coach, muscoli coinvolti, analytics e progressi reali.</p>
+            <button class="primary" data-go="home">Entra nella demo</button>
+          </div>
+        </div>
+        <div class="section-title"><h2>Obiettivo</h2><span class="caption">Step 1/3</span></div>
+        <button class="panel choice" data-choice><h3>Forza & massa</h3><p>Progressione carichi, volume e recuperi.</p></button>
+        <button class="panel choice" data-choice><h3>Dimagrimento</h3><p>Costanza, cardio e sessioni metaboliche.</p></button>
+      </section>
+
+      <section class="screen" id="home">
+        <header class="topbar">
+          <div><div class="brand">Maniago Fitness</div><div class="caption">Ciao Luca · Training experience</div></div>
+          <div class="avatar">L</div>
+        </header>
+        <div class="hero">
+          <div class="hero-content">
+            <div class="pill"><span></span> Sessione pronta</div>
+            <h1 id="homePlanTitle">Upper Body<br>Strength</h1>
+            <p id="homePlanMeta">52 min · 4 esercizi · programma forza personalizzato.</p>
+            <button class="primary" data-go="workout">Inizia allenamento</button>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>78kg</strong><span>Peso</span></div>
+          <div class="metric"><strong>92%</strong><span>Costanza</span></div>
+          <div class="metric"><strong id="sessionCount">34</strong><span>Sessioni</span></div>
+        </div>
+        <div class="section-title"><h2>Programma</h2><button class="text-btn" data-go="calendar">Calendario</button></div>
+        <div class="week">
+          <button class="day active"><b>L</b><span>Upper</span></button>
+          <button class="day"><b>M</b><span>Rest</span></button>
+          <button class="day active"><b>M</b><span>Lower</span></button>
+          <button class="day"><b>G</b><span>Rest</span></button>
+          <button class="day active"><b>V</b><span>Full</span></button>
+          <button class="day"><b>S</b><span>Cardio</span></button>
+          <button class="day"><b>D</b><span>Rest</span></button>
+        </div>
+        <div class="section-title"><h2>Performance</h2><button class="text-btn" data-go="progress">Dettagli</button></div>
+        <article class="panel">
+          <div class="ring-wrap">
+            <div class="ring" style="--val:82"><div><strong>82%</strong><span>week</span></div></div>
+            <div><h3>Obiettivo settimanale</h3><p>3 allenamenti completati su 4. Ritmo ottimo.</p></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="screen" id="workout">
+        <header class="topbar">
+          <div><div class="brand">Workout</div><div class="caption">Scheda individuale</div></div>
+          <button class="round" data-go="home">⌂</button>
+        </header>
+        <article class="panel">
+          <h1>Allenamento<br>di oggi</h1>
+          <p>Ogni esercizio mostra tecnica, carico, recupero e muscoli coinvolti. La scheda è modificabile dall'area coach.</p>
+        </article>
+        <div id="exerciseList"></div>
+      </section>
+
+      <section class="screen" id="exercise">
+        <header class="topbar">
+          <div><div class="brand">Esercizio</div><div class="caption" id="detailSubtitle">Set 1 di 4</div></div>
+          <button class="round" data-go="workout">←</button>
+        </header>
+        <div class="detail-img" id="detailImage"></div>
+        <article class="panel">
+          <h1 id="detailName">Bench Press</h1>
+          <p id="detailMeta">4 sets × 8 reps · 90 sec recovery</p>
+          <div class="chips" id="detailChips"></div>
+          <div class="input-grid">
+            <div class="input-card"><span>Peso</span><strong id="detailWeight">75kg</strong></div>
+            <div class="input-card"><span>Ripetizioni</span><strong id="detailReps">8</strong></div>
+          </div>
+          <button class="primary" id="completeSet">Completa serie</button>
+          <button class="secondary" data-go="muscles">Vedi muscoli coinvolti</button>
+        </article>
+        <article class="timer" id="timerCard"><span class="caption">Recovery</span><strong id="timer">01:30</strong></article>
+      </section>
+
+      <section class="screen" id="muscles">
+        <header class="topbar">
+          <div><div class="brand">Muscolatura</div><div class="caption" id="muscleExerciseName">Bench Press</div></div>
+          <button class="round" data-go="exercise">←</button>
+        </header>
+        <article class="panel muscle-panel">
+          <svg class="body-map" viewBox="0 0 160 250" aria-label="Mappa muscolare">
+            <circle class="muscle-shape body-head" cx="80" cy="24" r="16"/>
+            <path class="muscle-shape muscle chest" d="M52 58 C62 48 76 49 80 65 C84 49 98 48 108 58 L104 92 C94 96 86 94 80 84 C74 94 66 96 56 92 Z"/>
+            <path class="muscle-shape muscle shoulders" d="M35 62 C44 52 55 52 61 62 L55 86 C43 84 35 78 31 70 Z"/>
+            <path class="muscle-shape muscle shoulders" d="M125 62 C116 52 105 52 99 62 L105 86 C117 84 125 78 129 70 Z"/>
+            <path class="muscle-shape muscle biceps" d="M30 78 C44 82 47 100 41 124 C32 121 25 101 30 78 Z"/>
+            <path class="muscle-shape muscle triceps" d="M130 78 C116 82 113 100 119 124 C128 121 135 101 130 78 Z"/>
+            <path class="muscle-shape muscle abs" d="M61 96 L99 96 L103 148 C90 156 70 156 57 148 Z"/>
+            <path class="muscle-shape muscle quads" d="M57 154 C70 160 75 188 69 222 C55 209 49 177 57 154 Z"/>
+            <path class="muscle-shape muscle quads" d="M103 154 C90 160 85 188 91 222 C105 209 111 177 103 154 Z"/>
+            <path class="muscle-shape muscle glutes" d="M57 145 C69 136 76 139 80 151 C84 139 91 136 103 145 C99 158 88 163 80 155 C72 163 61 158 57 145 Z"/>
+          </svg>
+          <div>
+            <h2 id="muscleTitle">Muscoli coinvolti</h2>
+            <p id="muscleDesc">Visualizzazione dei gruppi muscolari principali e secondari attivati dall'esercizio.</p>
+            <div class="muscle-list" id="muscleList"></div>
+          </div>
+        </article>
+        <button class="primary" data-go="exercise">Torna all'esercizio</button>
+      </section>
+
+      <section class="screen" id="summary">
+        <header class="topbar">
+          <div><div class="brand">Workout Recap</div><div class="caption">Sessione completata</div></div>
+          <div class="avatar">✓</div>
+        </header>
+        <article class="panel">
+          <h1>Workout<br>Complete</h1>
+          <p>Dati salvati. Il coach vedrà volume, carichi e costanza aggiornati.</p>
+        </article>
+        <div class="summary-row"><span>Durata</span><strong>51:42</strong></div>
+        <div class="summary-row"><span>Volume totale</span><strong id="summaryVolume">8.420 kg</strong></div>
+        <div class="summary-row"><span>Esercizi completati</span><strong id="summaryExercises">4 / 4</strong></div>
+        <div class="summary-row"><span>Nuovo record</span><strong class="accent">Bench +2.5kg</strong></div>
+        <button class="primary" data-go="progress">Vedi progressi</button>
+      </section>
+
+      <section class="screen" id="calendar">
+        <header class="topbar">
+          <div><div class="brand">Calendario</div><div class="caption">Programmazione settimanale</div></div>
+          <button class="round" data-go="home">←</button>
+        </header>
+        <article class="panel"><h1>Training<br>Week</h1><p>La scheda viene distribuita sui giorni programmati dal coach.</p></article>
+        <div class="week">
+          <button class="day active"><b>L</b><span>Upper</span></button><button class="day"><b>M</b><span>Rest</span></button><button class="day active"><b>M</b><span>Lower</span></button><button class="day"><b>G</b><span>Rest</span></button><button class="day active"><b>V</b><span>Full</span></button><button class="day"><b>S</b><span>Cardio</span></button><button class="day"><b>D</b><span>Rest</span></button>
+        </div>
+        <div class="section-title"><h2>Prossime sessioni</h2></div>
+        <article class="panel"><h3>Mercoledì · Lower Strength</h3><p>Gambe, glutei e core · 58 min</p></article>
+        <article class="panel"><h3>Venerdì · Full Body</h3><p>Sessione completa · 62 min</p></article>
+      </section>
+
+      <section class="screen" id="progress">
+        <header class="topbar">
+          <div><div class="brand">Progressi</div><div class="caption">Performance analytics</div></div>
+          <button class="round" data-go="home">⌂</button>
+        </header>
+        <article class="panel">
+          <div class="ring-wrap">
+            <div class="ring" style="--val:88"><div><strong>88</strong><span>score</span></div></div>
+            <div><h2>Strength Score</h2><p>In crescita rispetto alle ultime 4 settimane.</p></div>
+          </div>
+        </article>
+        <article class="panel"><h3>Bench Press</h3><p>60kg → 75kg</p><div class="bar"><span style="width:78%"></span></div></article>
+        <article class="panel"><h3>Peso corporeo</h3><p>82kg → 78kg</p><div class="bar"><span style="width:65%"></span></div></article>
+        <article class="panel"><h3>Costanza</h3><p>92% nelle ultime 4 settimane</p><div class="bar"><span style="width:92%"></span></div></article>
+      </section>
+
+      <section class="screen" id="coach">
+        <header class="topbar">
+          <div><div class="brand">Coach Dashboard</div><div class="caption">Area istruttore</div></div>
+          <div class="avatar">C</div>
+        </header>
+        <article class="panel">
+          <h1>Coach<br>Control</h1>
+          <p>Gestisci clienti, schede individuali, esercizi, carichi e gruppi muscolari.</p>
+        </article>
+        <div class="coach-grid">
+          <div class="kpi"><strong>48</strong><span>Clienti attivi</span></div>
+          <div class="kpi"><strong id="coachExerciseCount">4</strong><span>Esercizi scheda</span></div>
+          <div class="kpi"><strong>87%</strong><span>Costanza media</span></div>
+          <div class="kpi"><strong>12</strong><span>Update pending</span></div>
+        </div>
+        <div class="section-title"><h2>Clienti</h2><button class="text-btn" data-go="editor">Modifica scheda</button></div>
+        <button class="client" data-go="client"><span class="client-avatar">L</span><span><strong>Luca Rossi</strong><small>Upper Strength · 92%</small></span><em>Open</em></button>
+        <button class="client"><span class="client-avatar">A</span><span><strong>Anna B.</strong><small>Lower Strength · 76%</small></span><em>Open</em></button>
+        <button class="client"><span class="client-avatar">M</span><span><strong>Marco D.</strong><small>Fat Loss · nuovo</small></span><em>Open</em></button>
+      </section>
+
+      <section class="screen" id="client">
+        <header class="topbar">
+          <div><div class="brand">Cliente</div><div class="caption">Luca Rossi</div></div>
+          <button class="round" data-go="coach">←</button>
+        </header>
+        <div class="profile-head">
+          <div class="profile-avatar">L</div>
+          <h1>Luca Rossi</h1>
+          <p>Upper Strength · massa muscolare · 92% costanza</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>8.4k</strong><span>Volume</span></div>
+          <div class="metric"><strong>75kg</strong><span>Bench</span></div>
+          <div class="metric"><strong>3/4</strong><span>Week</span></div>
+        </div>
+        <article class="panel">
+          <h2>Note coach</h2>
+          <p>Ottima progressione. Aumentare panca di 2.5kg nella prossima scheda se mantiene tecnica pulita.</p>
+          <button class="primary" data-go="editor">Modifica scheda</button>
+        </article>
+      </section>
+
+      <section class="screen" id="editor">
+        <header class="topbar">
+          <div><div class="brand">Editor Scheda</div><div class="caption">Coach workspace</div></div>
+          <button class="round" data-go="coach">←</button>
+        </header>
+        <article class="panel">
+          <h1>Scheda<br>Individuale</h1>
+          <p>Modifica esercizi, carichi, recuperi e muscolatura coinvolta. Le modifiche si riflettono subito nell'app utente.</p>
+        </article>
+        <div id="editorList"></div>
+        <button class="primary" id="addExercise">+ Aggiungi esercizio</button>
+      </section>
+
+      <section class="screen" id="editExercise">
+        <header class="topbar">
+          <div><div class="brand">Modifica esercizio</div><div class="caption" id="editCaption">Coach editor</div></div>
+          <button class="round" data-go="editor">←</button>
+        </header>
+        <article class="panel">
+          <div class="editor-form">
+            <div class="field"><label>Nome esercizio</label><input id="editName"/></div>
+            <div class="input-grid">
+              <div class="field"><label>Serie</label><input id="editSets" type="number"/></div>
+              <div class="field"><label>Ripetizioni</label><input id="editReps" type="number"/></div>
+            </div>
+            <div class="input-grid">
+              <div class="field"><label>Peso</label><input id="editWeight"/></div>
+              <div class="field"><label>Recupero</label><input id="editRest"/></div>
+            </div>
+            <div class="field"><label>Muscoli coinvolti</label><select id="editMuscles" multiple size="7">
+              <option value="chest">Petto</option><option value="shoulders">Spalle</option><option value="triceps">Tricipiti</option><option value="biceps">Bicipiti</option><option value="abs">Core/Addome</option><option value="quads">Quadricipiti</option><option value="glutes">Glutei</option>
+            </select></div>
+            <div class="field"><label>Note coach</label><textarea id="editNotes"></textarea></div>
+          </div>
+          <button class="primary" id="saveExercise">Salva modifiche</button>
+          <button class="secondary" id="deleteExercise">Elimina esercizio</button>
+        </article>
+      </section>
+
+      <section class="screen" id="profile">
+        <header class="topbar">
+          <div><div class="brand">Profilo</div><div class="caption">Account e abbonamento</div></div>
+          <div class="avatar">L</div>
+        </header>
+        <div class="profile-head">
+          <div class="profile-avatar">L</div>
+          <h1>Luca Rossi</h1>
+          <p>Obiettivo: massa muscolare</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>78kg</strong><span>Peso</span></div>
+          <div class="metric"><strong>178</strong><span>Altezza</span></div>
+          <div class="metric"><strong>3x</strong><span>Settimana</span></div>
+        </div>
+        <article class="panel"><h2>Abbonamento</h2><p>Premium Fitness · attivo fino al 30/09/2026</p></article>
+        <article class="panel"><h2>Coach</h2><p>Marco · scheda aggiornata ora</p></article>
+      </section>
+
+      <nav class="tabbar">
+        <button class="active" data-tab="home"><span>⌂</span>Home</button>
+        <button data-tab="workout"><span>◉</span>Train</button>
+        <button data-tab="progress"><span>▤</span>Stats</button>
+        <button data-tab="coach"><span>▦</span>Coach</button>
+        <button data-tab="profile"><span>☻</span>Profile</button>
+      </nav>
+    </main>
+
+    <aside class="deck">
+      <div class="deck-label">Final Result Premium Prototype</div>
+      <h1>Maniago<br>Fitness OS</h1>
+      <p>Prototipo mobile-first pensato per convincere una palestra: app utente, area coach, editor schede individuali, muscolatura visualizzata per ogni esercizio, timer, recap e analytics.</p>
+      <div class="deck-grid">
+        <button data-go="home">Home</button><button data-go="workout">Workout</button><button data-go="exercise">Exercise</button><button data-go="muscles">Muscles</button><button data-go="coach">Coach</button><button data-go="editor">Editor</button><button data-go="client">Client</button><button data-go="progress">Progress</button>
+      </div>
+      <div class="feature"><b>1</b><span><strong>Web app interattiva</strong><small>Menu, pulsanti, timer, schede modificabili e dati aggiornati in tempo reale.</small></span></div>
+      <div class="feature"><b>2</b><span><strong>Editor coach reale</strong><small>Modifica esercizi, serie, reps, carichi, recuperi e muscoli coinvolti.</small></span></div>
+      <div class="feature"><b>3</b><span><strong>Visual muscolare</strong><small>Ogni esercizio evidenzia quali gruppi muscolari lavorano.</small></span></div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeModal">×</button>
+    <h2>Serie completata</h2>
+    <p>Il timer di recupero è partito automaticamente.</p>
+    <button class="primary" id="continueBtn">Continua</button>
+  </div>
+</div>
+<div class="toast" id="toast">Modifiche salvate</div>
+
+<script>
+const state = {
+  currentExerciseId: 1,
+  editingExerciseId: null,
+  sessions: 34,
+  exercises: [
+    {
+      id:1, name:"Bench Press", sets:4, reps:8, weight:"75kg", rest:"90 sec",
+      img:"https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=88",
+      muscles:["chest","triceps","shoulders"],
+      notes:"Scapole addotte, piedi stabili, discesa controllata e spinta esplosiva."
+    },
+    {
+      id:2, name:"Chest Press", sets:3, reps:12, weight:"55kg", rest:"60 sec",
+      img:"https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=1200&q=88",
+      muscles:["chest","triceps"],
+      notes:"Petto alto, gomiti morbidi e controllo completo della fase eccentrica."
+    },
+    {
+      id:3, name:"Cable Fly", sets:3, reps:15, weight:"20kg", rest:"45 sec",
+      img:"https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=1200&q=88",
+      muscles:["chest","shoulders"],
+      notes:"Movimento ampio, chiusura lenta e contrazione finale."
+    },
+    {
+      id:4, name:"Shoulder Press", sets:3, reps:10, weight:"32kg", rest:"75 sec",
+      img:"https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=88",
+      muscles:["shoulders","triceps"],
+      notes:"Core attivo, traiettoria verticale e controllo in discesa."
+    }
+  ]
+};
+
+const muscleLabels = {
+  chest:"Petto",
+  shoulders:"Spalle",
+  triceps:"Tricipiti",
+  biceps:"Bicipiti",
+  abs:"Core/Addome",
+  quads:"Quadricipiti",
+  glutes:"Glutei"
+};
+
+const screens = document.querySelectorAll(".screen");
+const tabButtons = document.querySelectorAll(".tabbar button");
+const toast = document.getElementById("toast");
+const modal = document.getElementById("modal");
+let timerInterval;
+
+function showToast(message="Modifiche salvate"){
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),1800);
+}
+
+function go(id){
+  screens.forEach(s=>s.classList.remove("active"));
+  const target = document.getElementById(id);
+  if(target) target.classList.add("active");
+  tabButtons.forEach(b=>b.classList.remove("active"));
+  const map = {home:0,workout:1,progress:2,coach:3,profile:4};
+  if(map[id] !== undefined) tabButtons[map[id]].classList.add("active");
+  if(id === "workout") renderExercises();
+  if(id === "editor") renderEditor();
+  if(id === "muscles") renderMuscles();
+  if(id === "summary") renderSummary();
+}
+
+document.querySelectorAll("[data-go]").forEach(btn=>{
+  btn.addEventListener("click",()=>go(btn.dataset.go));
+});
+tabButtons.forEach(btn=>{
+  btn.addEventListener("click",()=>go(btn.dataset.tab));
+});
+document.querySelectorAll("[data-choice]").forEach(choice=>{
+  choice.addEventListener("click",()=>{
+    document.querySelectorAll("[data-choice]").forEach(c=>c.classList.remove("active"));
+    choice.classList.add("active");
+    showToast("Obiettivo aggiornato");
+  });
+});
+
+function exerciseMeta(ex){ return `${ex.sets} sets × ${ex.reps} reps · ${ex.rest} recovery`; }
+
+function renderExercises(){
+  const list = document.getElementById("exerciseList");
+  list.innerHTML = state.exercises.map(ex=>`
+    <article class="exercise-card" data-open="${ex.id}">
+      <img src="${ex.img}" alt="${ex.name}">
+      <div class="exercise-body">
+        <div class="exercise-head">
+          <div>
+            <h3>${ex.name}</h3>
+            <p>${exerciseMeta(ex)}</p>
+          </div>
+          <span class="tag">${ex.weight}</span>
+        </div>
+        <div class="chips">${ex.muscles.map(m=>`<span>${muscleLabels[m]}</span>`).join("")}</div>
+        <div class="exercise-actions">
+          <button class="mini" data-muscle="${ex.id}">Muscoli</button>
+          <button class="mini accent" data-open="${ex.id}">Apri</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+  list.querySelectorAll("[data-open]").forEach(el=>{
+    el.addEventListener("click",(e)=>{
+      e.stopPropagation();
+      openExercise(Number(el.dataset.open));
+    });
+  });
+  list.querySelectorAll("[data-muscle]").forEach(el=>{
+    el.addEventListener("click",(e)=>{
+      e.stopPropagation();
+      openExercise(Number(el.dataset.muscle), false);
+      go("muscles");
+    });
+  });
+  updateCounts();
+}
+
+function openExercise(id, navigate=true){
+  const ex = state.exercises.find(x=>x.id===id) || state.exercises[0];
+  state.currentExerciseId = ex.id;
+  document.getElementById("detailName").textContent = ex.name;
+  document.getElementById("detailMeta").textContent = exerciseMeta(ex);
+  document.getElementById("detailWeight").textContent = ex.weight;
+  document.getElementById("detailReps").textContent = ex.reps;
+  document.getElementById("detailSubtitle").textContent = `Set 1 di ${ex.sets}`;
+  document.getElementById("detailImage").style.backgroundImage = `url(${ex.img})`;
+  document.getElementById("detailChips").innerHTML = ex.muscles.map(m=>`<span>${muscleLabels[m]}</span>`).join("");
+  document.getElementById("timerCard").style.display = "none";
+  document.getElementById("timer").textContent = "01:30";
+  if(navigate) go("exercise");
+}
+
+function renderMuscles(){
+  const ex = state.exercises.find(x=>x.id===state.currentExerciseId) || state.exercises[0];
+  document.getElementById("muscleExerciseName").textContent = ex.name;
+  document.getElementById("muscleTitle").textContent = `${ex.name}`;
+  document.getElementById("muscleDesc").textContent = ex.notes;
+  document.querySelectorAll(".muscle-shape.muscle").forEach(shape=>shape.classList.remove("active"));
+  ex.muscles.forEach(m=>{
+    document.querySelectorAll(`.muscle.${m}`).forEach(shape=>shape.classList.add("active"));
+  });
+  document.getElementById("muscleList").innerHTML = ex.muscles.map((m,i)=>`
+    <div class="muscle-row"><strong>${muscleLabels[m]}</strong><span>${i===0?"Primario":"Secondario"}</span></div>
+  `).join("");
+}
+
+function renderEditor(){
+  const editor = document.getElementById("editorList");
+  editor.innerHTML = state.exercises.map(ex=>`
+    <div class="editor-row">
+      <span><h3>${ex.name}</h3><small>${ex.sets} × ${ex.reps} · ${ex.rest} · ${ex.weight} · ${ex.muscles.map(m=>muscleLabels[m]).join(", ")}</small></span>
+      <div class="icon-actions">
+        <button class="icon-btn" data-edit="${ex.id}">✎</button>
+        <button class="icon-btn" data-viewmuscle="${ex.id}">◎</button>
+      </div>
+    </div>
+  `).join("");
+  editor.querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>editExercise(Number(btn.dataset.edit))));
+  editor.querySelectorAll("[data-viewmuscle]").forEach(btn=>btn.addEventListener("click",()=>{
+    openExercise(Number(btn.dataset.viewmuscle),false);
+    go("muscles");
+  }));
+  updateCounts();
+}
+
+function editExercise(id){
+  const ex = state.exercises.find(x=>x.id===id);
+  if(!ex) return;
+  state.editingExerciseId = id;
+  document.getElementById("editCaption").textContent = ex.name;
+  document.getElementById("editName").value = ex.name;
+  document.getElementById("editSets").value = ex.sets;
+  document.getElementById("editReps").value = ex.reps;
+  document.getElementById("editWeight").value = ex.weight;
+  document.getElementById("editRest").value = ex.rest;
+  document.getElementById("editNotes").value = ex.notes;
+  Array.from(document.getElementById("editMuscles").options).forEach(o=>o.selected = ex.muscles.includes(o.value));
+  go("editExercise");
+}
+
+document.getElementById("saveExercise").addEventListener("click",()=>{
+  const ex = state.exercises.find(x=>x.id===state.editingExerciseId);
+  if(!ex) return;
+  ex.name = document.getElementById("editName").value || ex.name;
+  ex.sets = Number(document.getElementById("editSets").value || ex.sets);
+  ex.reps = Number(document.getElementById("editReps").value || ex.reps);
+  ex.weight = document.getElementById("editWeight").value || ex.weight;
+  ex.rest = document.getElementById("editRest").value || ex.rest;
+  ex.notes = document.getElementById("editNotes").value || ex.notes;
+  ex.muscles = Array.from(document.getElementById("editMuscles").selectedOptions).map(o=>o.value);
+  if(ex.muscles.length === 0) ex.muscles = ["chest"];
+  showToast("Scheda aggiornata in tempo reale");
+  renderExercises();
+  renderEditor();
+  go("editor");
+});
+
+document.getElementById("deleteExercise").addEventListener("click",()=>{
+  if(state.exercises.length <= 1){ showToast("Serve almeno un esercizio"); return; }
+  state.exercises = state.exercises.filter(x=>x.id!==state.editingExerciseId);
+  showToast("Esercizio eliminato");
+  renderEditor();
+  renderExercises();
+  go("editor");
+});
+
+document.getElementById("addExercise").addEventListener("click",()=>{
+  const id = Date.now();
+  state.exercises.push({
+    id,
+    name:"New Exercise",
+    sets:3,
+    reps:10,
+    weight:"40kg",
+    rest:"60 sec",
+    img:"https://images.unsplash.com/photo-1517963628607-235ccdd5476c?auto=format&fit=crop&w=1200&q=88",
+    muscles:["quads","glutes"],
+    notes:"Nuovo esercizio aggiunto dal coach. Personalizza muscoli, carico e note."
+  });
+  showToast("Nuovo esercizio aggiunto");
+  renderEditor();
+});
+
+function updateCounts(){
+  document.getElementById("coachExerciseCount").textContent = state.exercises.length;
+  document.getElementById("homePlanMeta").textContent = `52 min · ${state.exercises.length} esercizi · programma forza personalizzato.`;
+}
+
+function renderSummary(){
+  document.getElementById("summaryExercises").textContent = `${state.exercises.length} / ${state.exercises.length}`;
+  const volume = state.exercises.reduce((sum,ex)=>sum + (parseInt(ex.weight)||0)*ex.sets*ex.reps,0);
+  document.getElementById("summaryVolume").textContent = volume.toLocaleString("it-IT") + " kg";
+  state.sessions += 1;
+  document.getElementById("sessionCount").textContent = state.sessions;
+}
+
+document.getElementById("completeSet").addEventListener("click",()=>{
+  document.getElementById("timerCard").style.display = "block";
+  modal.classList.add("show");
+  clearInterval(timerInterval);
+  let seconds = 90;
+  timerInterval = setInterval(()=>{
+    seconds--;
+    const m = String(Math.floor(seconds/60)).padStart(2,"0");
+    const s = String(seconds%60).padStart(2,"0");
+    document.getElementById("timer").textContent = `${m}:${s}`;
+    if(seconds <= 0) clearInterval(timerInterval);
+  },1000);
+});
+
+document.getElementById("closeModal").addEventListener("click",()=>modal.classList.remove("show"));
+document.getElementById("continueBtn").addEventListener("click",()=>modal.classList.remove("show"));
+modal.addEventListener("click",(e)=>{ if(e.target === modal) modal.classList.remove("show"); });
+
+renderExercises();
+renderEditor();
+openExercise(1,false);
+renderMuscles();
+</script>
+</body>
+</html>
